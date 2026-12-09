@@ -1,27 +1,8 @@
 """
-shell execution and environment helpers
-=======================================
+shell execution and OS environment helpers API
+==============================================
 
-this module is designed to provide a comprehensive set of constants and helper functions
-to manage shell printouts, OS environment variables and to execute shell commands.
-
-* :func:`debug_or_verbose`: checks if the application is running in debug or verbose mode.
-* :func:`get_domain_user_var`: retrieves an OS environment variable value for a specific domain and/or user.
-* :func:`hint`: provides a hint message for console printouts based on the provided arguments.
-* :func:`in_os_env`: context manager to temporarily add environment variables from the ``.env`` files onto `os.environ`.
-* :func:`mask_token`: hide/mask tokens in a text block, to prevent to show them in logs and printouts.
-* :func:`output_line_split`: decode and split the specified shell/console output streams into line chunks.
-* :func:`output_zero_split`: decode and split the specified shell/console output streams separated by `NUL` (\\0) chars.
-* :func:`run_cmd`: execute command in the current working directory of the OS console/shell.
-* :func:`run_logged_cmd`: extended version of :func:`run_cmd` with logging and error checking.
-  after a command is executed and handles application shutdown/termination gracefully.
-
-identifiable/locatable string constants:
-
-* 'vvv   STDERR   vvv': list item value, returned in the :paramref:`ae.shell.run_cmd.output_lines` argument,
-  marking the beginning of merged-in `stderr` output lines in the console/shell printouts.
-* '^^^   STDERR   ^^^': list item value, returned in the :paramref:`ae.shell.run_cmd.output_lines` argument,
-  marking the end of merged-in `stderr` output lines in the console/shell printouts.
+see section :ref:`shell execution and OS environment helpers` for more info.
 """
 import os
 import subprocess
@@ -36,22 +17,16 @@ from ae.core import main_app_instance, AppBase                                  
 from ae.console import ConsoleApp                                                           # type: ignore
 
 
-__version__ = '0.3.20'
+__version__ = '0.4.20'
 
 
-def debug_or_verbose(app_obj: ConsoleApp | UnsetType | None = None) -> bool:
+def debug_or_verbose(app_obj: AppBase | None = None) -> bool:
     """ determine if the current app runs in debug|verbose mode, while preventing early .get_option() call an app init.
 
     :param app_obj:             optional ConsoleApp instance (def=main_app_instance()).
     :return:                    a boolean `False` when the main app debug level is :data:`~ae.core.DEBUG_LEVEL_DISABLED`
                                 and the app option --more_verbose is not specified (in cfg-file or at the command line),
-                                else `True`.
-
-    .. note:: the return value on app startup/initialization, before the command line parsing, is always `True`.
-
-    .. hint::
-        the debug mode can be activated via the :class:`~ae.console.ConsoleApp` option `debug_level`, specified either
-        in a config file or via the command line options. the verbose mode get activated via the `more_verbose`  option.
+                                else `True` (the default on app startup/initialization before the command line parsing).
     """
     if app_obj is None:
         app_obj = main_app_instance()
@@ -61,7 +36,7 @@ def debug_or_verbose(app_obj: ConsoleApp | UnsetType | None = None) -> bool:
         or app_obj.debug                                    # main_app.debug_level > DEBUG_LEVEL_DISABLED
         or not isinstance(app_obj, ConsoleApp)              # return True for pure ae.core.AppBase instances
         or not getattr(app_obj, '_parsed_arguments', None)  # ConsoleApp._parsed_arguments args Namespace not created
-        or app_obj.get_option('more_verbose'))              # optional ConsoleApp instance verbose option
+        or app_obj.get_option('more_verbose'))              # optional AppConfig/ConsoleApp --more_verbose option
 
 
 def get_domain_user_var(variable_name: str, domain: str = "", user: str = "") -> Any:
@@ -117,7 +92,6 @@ def in_os_env(start_dir: str = "") -> Iterator[MutableMapping[str, str]]:
             os.environ.pop(var_name)
 
 
-# noinspection overloads
 @overload
 def mask_token(text: str) -> str: ...       # type: ignore[overload-overlap]
 
@@ -200,9 +174,9 @@ def run_cmd(*cmd_args: str,
                                 specify :data:`~ae.base.UNSET` to suppress any printing/logging output.
     :param decoder_splitter:    callable to decode and split the output from the `stdout`/`stderr` streams into a list
                                 of string chunks/lines, to be added to and returned by :paramref:`.output_lines`.
-    :param run_kwargs:          kwargs to be passed onto :func:`subprocess.run`, most of them unchanged, like e.g.
-                                :paramref:`~subprocess.run.input`. some of them, will get adopted/changed before
-                                they get passed onto :func:`subprocess.run`:
+    :param run_kwargs:          kwargs to be passed onto :func:`subprocess.run`. most of them unchanged (like e.g.
+                                :paramref:`~subprocess.run.input`). in contrary, the following args will get
+                                adopted/changed before they get passed onto :func:`subprocess.run`:
 
                                 * :paramref:`~subprocess.run.check`: will get passed onto :func:`subprocess.run`
                                   as `True` if not specified in this kwarg (in order to catch and log the
@@ -210,10 +184,10 @@ def run_cmd(*cmd_args: str,
                                 * :paramref:`~subprocess.Popen.env`: shell environment variables to be used instead
                                   of the currently set OS shell variable values. only if the value of this argument
                                   does not get specified or has the value :data:`~ae.base.UNSET`, then an isolated
-                                  dict copy of :attr:`os.environ` will get passed onto :func:`subprocess.run` in order
-                                  to avoid potential runtime errors, caused by a parent process (or a concurrent thread)
+                                  dict copy of :attr:`os.environ` will get passed onto :func:`subprocess.run`. this
+                                  avoids potential runtime errors, caused by a parent process (or a concurrent thread)
                                   if it modifies :attr:`os.environ` during the creation of this subprocess.
-                                  additionally, with the conversion of the special :class:`_Environ` object into
+                                  additionally, with the conversion of the special :class:`os._Environ` object into
                                   a standard dict, the execution will result slightly faster and avoids any special
                                   method overrides interfering with the child process creation. it also is preventing
                                   rare errors with multithread-processes that try to change OS env variable

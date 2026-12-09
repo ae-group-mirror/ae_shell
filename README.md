@@ -1,16 +1,16 @@
 <!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae v0.3.110 -->
 <!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.namespace_root_tpls v0.3.33 -->
-# shell 0.3.20
+# shell 0.4.20
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_shell/develop?logo=python)](
     https://gitlab.com/ae-group/ae_shell)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_shell/release0.3.20?logo=python)](
-    https://gitlab.com/ae-group/ae_shell/-/tree/release0.3.20)
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_shell/release0.4.20?logo=python)](
+    https://gitlab.com/ae-group/ae_shell/-/tree/release0.4.20)
 [![PyPIVersions](https://img.shields.io/pypi/v/ae_shell)](
     https://pypi.org/project/ae-shell/#history)
 
->ae namespace module portion shell: shell execution and environment helpers.
+>ae namespace /home/andi/src/ae_shell portion shell: .
 
 [![Coverage](https://ae-group.gitlab.io/ae_shell/coverage.svg)](
     https://ae-group.gitlab.io/ae_shell/coverage/index.html)
