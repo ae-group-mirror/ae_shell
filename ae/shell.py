@@ -17,7 +17,7 @@ from ae.core import main_app_instance, AppBase                                  
 from ae.console import ConsoleApp                                                           # type: ignore
 
 
-__version__ = '0.4.20'
+__version__ = '0.4.21'
 
 
 def debug_or_verbose(app_obj: AppBase | None = None) -> bool:

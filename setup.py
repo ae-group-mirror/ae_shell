@@ -1,5 +1,5 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.109
-""" setup of ae namespace /home/andi/src/ae_shell portion shell: . """
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.110
+""" setup of ae namespace module portion shell: shell execution and OS environment helpers API. """
 import pathlib
 import sys
 from typing import Any
@@ -21,7 +21,7 @@ setup_kwargs: dict[str, Any] = {
         'Topic :: Software Development :: Libraries :: Python Modules',
         'Typing :: Typed',
     ],
-    'description': 'ae namespace /home/andi/src/ae_shell portion shell: ',
+    'description': 'ae namespace module portion shell: shell execution and OS environment helpers API',
     'extras_require': {
         'dev': [
             'ae_ae',
@@ -77,7 +77,7 @@ setup_kwargs: dict[str, Any] = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/ae-group/ae_shell',
-    'version': '0.4.20',
+    'version': '0.4.21',
     'zip_safe': True,
 }
 
